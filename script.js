@@ -29,7 +29,6 @@ form.addEventListener('submit', (e) => {
 loadTestBtn.addEventListener('click', () => {
     document.getElementById('requests').value = "82, 170, 43, 140, 24, 16, 190";
     document.getElementById('initialHead').value = "50";
-    document.getElementById('diskSize').value = "200";
     document.querySelector('input[name="direction"][value="right"]').checked = true;
     errorMsg.style.display = 'none';
     
@@ -42,7 +41,7 @@ loadTestBtn.addEventListener('click', () => {
 function getInputs() {
     const requestsStr = document.getElementById('requests').value;
     const initialHead = parseInt(document.getElementById('initialHead').value);
-    const diskSize = parseInt(document.getElementById('diskSize').value);
+    const diskSize = 200;
     const direction = document.querySelector('input[name="direction"]:checked').value;
 
     if (!requestsStr.trim()) throw new Error("Please enter patient record requests.");
@@ -54,7 +53,7 @@ function getInputs() {
     
     const requests = rawRequests.map(Number);
     
-    if (isNaN(initialHead) || isNaN(diskSize)) {
+    if (isNaN(initialHead)) {
         throw new Error("Please fill in all numeric fields.");
     }
 
